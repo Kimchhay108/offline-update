@@ -1,0 +1,104 @@
+:root {
+    --text: #080712;
+    --background: #f6f6f6;
+    --primary: #514ac4;
+    --secondary: #dcd8f8;
+    --accent: #6962d5;
+}
+
+body {
+    color: var(--text); /* Default text color */
+    background-color: var(--secondary);
+}
+
+.bg-background {
+    
+    background-color: var(--background);
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 48px;
+  }
+
+    /* Headings */
+h1, h2, h3, h4 {
+    color: var(--primary);
+}
+
+/* Links */
+    a {
+    color: var(--accent);
+}
+
+.sidebar-notes {
+    max-height: 70vh;   /* limits height to 70% of the viewport */
+    overflow-y: auto;   /* adds vertical scroll when content is too tall */
+    padding-right: 5px; /* optional: prevents scrollbar overlap */
+}
+
+    /* Text utility classes */
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.text-secondary {
+    color: var(--secondary) !important;
+}
+
+.text-accent {
+    color: var(--accent) !important;
+}
+
+    /* Button styles */
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--text);
+}
+
+    /* Box shadow utility */
+.box-shadow {
+    box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.25);
+}
+
+.icon-hover:hover{
+    color: red;
+}
+
+.note-box.active{
+    border: 1px solid var(--accent);
+    background-color: var(--secondary);
+}
+
+.input-box{
+    border: 2px solid #b9c0f5;
+    background-color: #f0efed;
+}
+.input-box:focus{
+    background-color: #f0efed;
+    outline: none;
+}
+
+.textarea-box{
+    border: 2px solid #b9c0f5;
+    background-color: #f0efed;
+    outline: none;
+}
+
+.textarea-box:focus {
+    background-color: #f0efed;             
+    outline: none;               
+}
+
+
+    /* Smooth transition for color changes */
+* {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
