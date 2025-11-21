@@ -43,26 +43,27 @@ self.addEventListener('activate', event => {
 
 // Intercept fetch requests
 self.addEventListener('fetch', event => {
+    // Handle page navigation (refresh / typing URL)
+    if (event.request.mode === 'navigate') {
+        event.respondWith(
+            caches.match('/index.html').then(response => {
+                return response || fetch(event.request).catch(() => caches.match('/index.html'));
+            })
+        );
+        return; // Important: exit here
+    }
+
+    // Handle other requests (CSS, JS, images)
     event.respondWith(
         caches.match(event.request).then(response => {
-            if (response) return response;
-
-            return fetch(event.request)
+            return response || fetch(event.request)
                 .then(fetchResponse => {
-                    // Cache GET requests dynamically
-                    return caches.open(CACHE_NAME).then(cache => {
-                        if (event.request.method === 'GET') {
-                            cache.put(event.request, fetchResponse.clone());
-                        }
-                        return fetchResponse;
-                    });
-                })
-                .catch(() => {
-                    // Offline fallback for navigation requests
-                    if (event.request.mode === 'navigate') {
-                        return caches.match('/index.html');
+                    if (event.request.method === 'GET') {
+                        caches.open(CACHE_NAME).then(cache => cache.put(event.request, fetchResponse.clone()));
                     }
+                    return fetchResponse;
                 });
         })
     );
 });
+
